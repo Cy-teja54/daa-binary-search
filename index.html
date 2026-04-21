@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive binary search simulator applied to surveillance footage timeline review — a demonstration for algorithm analysis.">
+  <title>Binary Search — Surveillance Timeline Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- Header -->
+    <header id="header">
+      <h1>Binary Search on a Surveillance Timeline</h1>
+      <p class="subtitle">Determine when a robbery occurred within a 12-hour footage window using divide-and-conquer.</p>
+    </header>
+
+    <!-- Status Bar -->
+    <section id="status-bar" aria-label="Search status">
+      <div class="status-pill" id="step-display">
+        <span class="status-label">Step</span>
+        <span class="status-value" id="step-count">0</span>
+      </div>
+      <div class="status-pill" id="remaining-display">
+        <span class="status-label">Remaining</span>
+        <span class="status-value" id="remaining-minutes">720 min</span>
+      </div>
+      <div class="status-pill" id="window-display">
+        <span class="status-label">Window</span>
+        <span class="status-value mono" id="window-range">08:00 – 20:00</span>
+      </div>
+      <button id="reset-btn" title="Reset simulation">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8a6 6 0 1 1 1.76 4.24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2 13V8.5H6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Reset
+      </button>
+    </section>
+
+    <!-- Timeline Simulator -->
+    <section id="simulator" aria-label="Timeline simulator">
+      <div class="timeline-labels">
+        <span class="mono" id="label-start">08:00</span>
+        <span class="mono" id="label-end">20:00</span>
+      </div>
+
+      <div id="timeline-container">
+        <div id="timeline-track">
+          <!-- Eliminated segments rendered by JS -->
+        </div>
+        <div id="midpoint-marker" class="hidden">
+          <div class="marker-line"></div>
+          <div class="marker-label mono" id="midpoint-label">14:00</div>
+        </div>
+      </div>
+
+      <!-- Tick marks -->
+      <div id="timeline-ticks"></div>
+
+      <!-- Action Panel -->
+      <div id="action-panel">
+        <div id="prompt-area">
+          <p id="prompt-text">Click <strong>Check Midpoint</strong> to begin the search.</p>
+        </div>
+        <div id="buttons-area">
+          <button id="btn-check" class="btn btn-primary">Check Midpoint</button>
+          <button id="btn-intact" class="btn btn-secondary" disabled>Room Intact</button>
+          <button id="btn-robbed" class="btn btn-accent" disabled>Already Robbed</button>
+        </div>
+      </div>
+
+      <!-- Search History Log -->
+      <div id="history-log">
+        <h2>Search Log</h2>
+        <div id="history-entries"></div>
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparison" aria-label="Algorithm comparison">
+      <h2>Linear Review vs Binary Search</h2>
+      <div class="comparison-grid">
+        <div class="comparison-card" id="card-linear">
+          <h3>Linear Scan</h3>
+          <p class="comparison-desc">Check every minute sequentially from the start.</p>
+          <div class="comparison-stat">
+            <span class="stat-number" id="linear-worst">720</span>
+            <span class="stat-unit">checks (worst case)</span>
+          </div>
+          <div class="comparison-stat">
+            <span class="stat-number" id="linear-avg">360</span>
+            <span class="stat-unit">checks (average)</span>
+          </div>
+          <div class="comparison-complexity">
+            <span class="complexity-label">Time Complexity</span>
+            <span class="complexity-value mono">O(n)</span>
+          </div>
+          <div class="comparison-bar-container">
+            <div class="comparison-bar linear-bar" id="linear-bar"></div>
+          </div>
+        </div>
+
+        <div class="comparison-card" id="card-binary">
+          <h3>Binary Search</h3>
+          <p class="comparison-desc">Halve the search window at each step.</p>
+          <div class="comparison-stat">
+            <span class="stat-number accent" id="binary-worst">10</span>
+            <span class="stat-unit">checks (worst case)</span>
+          </div>
+          <div class="comparison-stat">
+            <span class="stat-number accent" id="binary-avg">~5</span>
+            <span class="stat-unit">checks (average)</span>
+          </div>
+          <div class="comparison-complexity">
+            <span class="complexity-label">Time Complexity</span>
+            <span class="complexity-value mono">O(log n)</span>
+          </div>
+          <div class="comparison-bar-container">
+            <div class="comparison-bar binary-bar" id="binary-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="speedup-note" id="speedup-note">
+        Binary search reduces worst-case checks from <strong>720</strong> to <strong>10</strong> — a <strong>72×</strong> improvement.
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+      <p>DAA — Design and Analysis of Algorithms</p>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
